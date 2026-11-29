@@ -1,0 +1,8 @@
+# Lista de "ganchos" que corren antes de cada commit.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6          # versión fija de ruff (reproducible)
+    hooks:
+      - id: ruff         # revisa errores y ordena imports
+        args: [--fix]    # arregla solo lo que se pueda
+      - id: ruff-format  # formatea el código (estilo uniforme)
