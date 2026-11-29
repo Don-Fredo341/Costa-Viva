@@ -1,0 +1,68 @@
+# Nombre del flujo, aparece en la pestaña "Actions" de GitHub.
+name: CI
+
+# Cuándo se ejecuta: en cada push a main y en cada Pull Request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # Máquina virtual de GitHub donde corre todo (Linux).
+    runs-on: ubuntu-latest
+
+    # Servicio auxiliar: una base de datos PostgreSQL para las pruebas.
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_DB: costaviva
+          POSTGRES_USER: costaviva
+          POSTGRES_PASSWORD: ci-password   # solo para CI, no es un secreto real
+        ports:
+          - 5432:5432
+        # Espera a que PostgreSQL esté listo antes de seguir.
+        options: >-
+          --health-cmd "pg_isready -U costaviva"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Variables de entorno para Django (las mismas que usa tu .env).
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DJANGO_SECRET_KEY: ci-secret-key-only-for-tests
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      POSTGRES_DB: costaviva
+      POSTGRES_USER: costaviva
+      POSTGRES_PASSWORD: ci-password
+      POSTGRES_HOST: localhost   # en CI la base es "localhost", no "db"
+      POSTGRES_PORT: "5432"
+
+    steps:
+      # 1. Descarga el código del repositorio.
+      - uses: actions/checkout@v4
+
+      # 2. Instala Python 3.12 (con caché de pip para ir más rápido).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # 3. Instala las dependencias de desarrollo.
+      - name: Instalar dependencias
+        run: pip install -r requirements/dev.txt
+
+      # 4. Revisa errores de código y estilo.
+      - name: Lint con ruff
+        run: ruff check .
+
+      # 5. Revisa que el formato sea el correcto (sin modificar archivos).
+      - name: Formato con ruff
+        run: ruff format --check .
+
+      # 6. Ejecuta las pruebas.
+      - name: Pruebas con pytest
+        run: pytest
