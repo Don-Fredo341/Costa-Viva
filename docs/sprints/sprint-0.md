@@ -26,11 +26,11 @@ código automática y CI en verde.
 
 ## Lo aprendido
 
-(Escribe aquí 3 a 5 puntos con tus palabras. Ideas: diferencia entre
-rama local y remota, por qué `.env` no se sube, qué hace un hook de
-pre-commit, por qué el usuario personalizado va antes del primer migrate,
-qué problemas tuviste con Docker o el BIOS y cómo los resolviste.)
-
+- **Ramas locales vs. remotas:** La rama local reside en el entorno de trabajo individual para desarrollar y confirmar *commits* de forma aislada; la rama remota se aloja en el servidor (GitHub) como repositorio centralizado de respaldo e integración, sincronizándose mediante `git push` y `git pull`.
+- **Exclusión del archivo `.env`:** Almacena credenciales, llaves de cifrado y parámetros sensibles de entorno. Se excluye mediante `.gitignore` para prevenir brechas de seguridad en el control de versiones, versionando únicamente una plantilla `.env.example` sin valores reales.
+- **Funcionamiento de los *hooks* de `pre-commit`:** Automatizan auditorías de calidad (formato, *linters* y reglas de estilo) antes de consolidar un *commit*, bloqueando la operación si el código incumple los estándares definidos.
+- **Definición del modelo `User` previo al primer `migrate`:** Django acopla las claves foráneas de autenticación, permisos y el historial de migraciones al modelo inicial. Alterar `AUTH_USER_MODEL` tras ejecutar las migraciones iniciales compromete la integridad referencial del esquema relacional.
+- **Resolución de incidencias de entorno (WSL/Docker y BIOS):** El error `ERROR_BAD_EXE_FORMAT` en Docker Desktop se resolvió reinstalando limpiamente el subsistema WSL vía PowerShell (`wsl --install --web-download`). Por su parte, la pérdida recurrente de configuración del firmware UEFI/BIOS se corrigió reemplazando la batería CMOS (CR2032) agotada y restableciendo los parámetros del reloj del sistema.
 ## Pendiente para el Sprint 1
 
 - ADR-003 (control de stock).
