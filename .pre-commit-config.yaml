@@ -1,3 +1,5 @@
+# Los hooks no deben tocar migraciones ya aplicadas (regla 9).
+exclude: ^apps/.*/migrations/
 # Lista de "ganchos" que corren antes de cada commit.
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
