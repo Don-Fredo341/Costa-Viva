@@ -1,0 +1,27 @@
+# pyproject.toml: archivo central de configuración de herramientas Python.
+
+[tool.ruff]
+# Longitud máxima de línea (88 es el estándar de black).
+line-length = 88
+# Versión de Python objetivo, para que ruff sepa qué sintaxis es válida.
+target-version = "py312"
+# Carpetas que ruff debe ignorar (migraciones generadas por Django).
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+# Reglas activadas:
+#   E, W = estilo (pycodestyle)
+#   F    = errores reales (imports sin usar, variables no definidas)
+#   I    = orden de los imports (isort)
+select = ["E", "W", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# En los settings se usa "from .base import *" a propósito.
+"config/settings/*.py" = ["F401", "F403"]
+
+[tool.pytest.ini_options]
+# Le dice a pytest qué configuración de Django usar.
+DJANGO_SETTINGS_MODULE = "config.settings.dev"
+# Dónde buscar pruebas y cómo se llaman los archivos.
+python_files = ["tests.py", "test_*.py"]
+testpaths = ["apps", "tests"]
