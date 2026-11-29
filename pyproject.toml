@@ -16,8 +16,9 @@ extend-exclude = ["migrations"]
 select = ["E", "W", "F", "I"]
 
 [tool.ruff.lint.per-file-ignores]
-# En los settings se usa "from .base import *" a propósito.
-"config/settings/*.py" = ["F401", "F403"]
+# En los settings se usa "from .base import *" a propósito (F401, F403),
+# y Django genera nombres de validadores largos que no se pueden partir (E501).
+"config/settings/*.py" = ["F401", "F403", "E501"]
 
 [tool.pytest.ini_options]
 # Le dice a pytest qué configuración de Django usar.
